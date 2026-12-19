@@ -1,0 +1,647 @@
+/* The hub shares a single stage, a left control column and the venue strip. */
+.console-hub {
+  --paper: #fff6e8;
+  --highlight: #ffad38;
+  --gap: clamp(7px, 1.4vh, 16px);
+  --pad: clamp(20px, 2.7vw, 58px);
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(14px, 3.4vh, 44px);
+  padding: 2.7vh 1.65vw 1vh;
+  background: linear-gradient(90deg, #050506f7 1%, #060507da 27%, #06050790 40%, transparent 61%),
+              linear-gradient(0deg, #030305c9, transparent 27%, transparent 82%, #03040661);
+  color: var(--paper);
+}
+.console-hub button, .console-hub select { cursor: pointer; }
+.console-hub button:disabled { cursor: default; }
+.console-top-bar {
+  position: absolute;
+  top: 2.5vh;
+  right: var(--pad);
+  max-width: 51vw;
+  z-index: 1;
+}
+.console-top-cluster, .tour-stats-pill {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.25vw, 24px);
+  font: 600 clamp(14px, 1.2vw, 20px) var(--font-ui);
+  white-space: nowrap;
+}
+.controller-pill { font-size: 12px; color: #cac8c5; overflow: hidden; text-overflow: ellipsis; }
+.controller-pill.connected { color: var(--paper); }
+.console-top-cluster .chrome-btn {
+  background: none;
+  border: 0;
+  border-image: none;
+  box-shadow: none;
+  border-left: 1px solid #ffffff45;
+  border-radius: 0;
+  padding: 3px 0 3px 1.25vw;
+  color: var(--paper);
+  font: 600 clamp(13px, 1.1vw, 18px) var(--font-ui);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.console-top-cluster .chrome-btn:hover { color: var(--highlight); }
+.console-stage-grid, .console-card, .console-left-column { min-height: 0; min-width: 0; }
+.console-left-column {
+  position: relative;
+  height: 100%;
+  margin-left: calc(var(--pad) - 1.65vw);
+  width: clamp(410px, 41vw, 750px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.console-brand { height: clamp(60px, 10vh, 112px); margin-left: 1vw; }
+.console-logo-img { display: block; height: 100%; max-width: 60%; object-fit: contain; }
+.steel-rail {
+  background: url('./assets/ui-header-plate.png') center / 100% 100% no-repeat;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex-shrink: 0;
+  padding: 3px 4.5%;
+  height: clamp(39px, 5.7vh, 68px);
+}
+.steel-rail button {
+  font: 750 clamp(15px, 1.55vw, 25px)/1 var(--display-font);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #eae3db;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.steel-rail button:hover:enabled, .steel-rail button:focus-visible { color: var(--highlight); }
+.steel-rail .nav-blade { font-style: italic; }
+.nav-blade.active {
+  color: #fff;
+  background: #861720a6;
+  box-shadow: inset 0 -3px var(--highlight), inset 0 -9px 15px -12px #ffaf30;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.console-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 0 .6vw;
+  gap: var(--gap);
+}
+.console-card > * { flex-shrink: 0; min-width: 0; }
+.console-card .compact-scroll, .console-card .lib-subpane, .console-card .gear-scroll,
+.am-browser { flex: 1 1 0; min-height: 0; max-height: none; }
+.compact-scroll { gap: 0; padding-right: 2px; }
+.section-heading, #equippedVenueName {
+  font: italic 900 clamp(26px, 2.6vw, 46px)/1.12 var(--display-font);
+  text-transform: uppercase;
+  letter-spacing: -.015em;
+  margin: 0;
+}
+.section-heading::before, #heroGigVenueName::before {
+  content: '/';
+  color: var(--highlight);
+  margin-right: .44em;
+  text-shadow: 0 0 8px #ff8a2b99;
+  font-weight: 700;
+  font-style: italic;
+}
+.setlist-source {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: .65em;
+  max-width: 100%;
+  border: 0;
+  background: none;
+  padding: 1px 6px;
+  color: var(--paper);
+  font: 600 clamp(14px, 1.4vw, 21px)/1.35 var(--display-font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.setlist-source:hover, .setlist-source[aria-expanded=true] { color: var(--highlight); }
+.setlist-source::after { content: '▾'; }
+.setlist-source[aria-expanded=true]::after { transform: rotate(180deg); }
+#tourSourceLabel, #heroGigVenueName, .hero-gig-pill, #heroGigBadges, .track-name, .vp-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tour-source-drawer { background-color: #110f11; }
+.tour-source-drawer:not(.hidden) + .song-plate { display: none; }
+.song-plate {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: clamp(116px, 19vh, 238px);
+  gap: .5vh;
+  padding: 1vh 4%;
+  overflow: hidden;
+  background: url('./assets/ui-header-plate.png') center / 116% 140% no-repeat, #161719;
+  border: 1px solid #ffd7ab70;
+  box-shadow: inset 0 1px #ffe8c281, inset 0 -1px #000b;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  text-shadow: 0 2px 7px #000c;
+}
+.album-cover:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 57%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, #000 68%);
+}
+.song-plate::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(160deg, #04050740, #04050772 58%, transparent);
+  z-index: -1;
+}
+.song-plate:has(.album-cover:not([hidden])) { background: #090a0e; }
+.hero-gig-title {
+  font: italic 900 min(4.9vw, 7.65vh, 85px)/1.04 var(--display-font);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: .1em;
+}
+.hero-gig-title.long-title {
+  font-size: min(3vw, 4.1vh, 52px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#heroGigVenueName {
+  font: 550 min(2vw, 3.4vh, 36px)/1.25 var(--font-ui);
+  letter-spacing: -.015em;
+}
+.song-stats {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: .7vh;
+  color: #f4d8ae;
+  font: 600 clamp(12px, 1.27vw, 20px)/1.2 var(--display-font);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+#heroTrackTime { white-space: pre; }
+#heroGigBadges { font-size: .81em; color: #ffce79; }
+.hero-gig-pills { display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center; min-height: 0; }
+.hero-gig-pill {
+  text-align: left;
+  color: #c9c4c3;
+  background: transparent;
+  border: none;
+  padding: 0 2%;
+  font: 600 clamp(16px, 1.55vw, 25px)/1.25 var(--font-ui);
+  height: min(5.4vh, 60px);
+  min-height: 24px;
+}
+.hero-gig-pill span { display: inline-block; min-width: 2.6em; font-size: .8em; font-variant-numeric: tabular-nums; }
+.hero-gig-pill:hover { color: var(--highlight); }
+.hero-gig-pill.active {
+  color: var(--paper);
+  background: linear-gradient(90deg, #ffb236 0%, #ff9320 36%, transparent 94%) left bottom / 100% 2px no-repeat;
+}
+.console-hub .mini-glass-btn {
+  background: none;
+  color: #f0e4d5;
+  border: none;
+  border-radius: 0;
+  font: 600 clamp(12px, 1.1vw, 17px) var(--font-ui);
+  padding: 4px 6px;
+}
+.console-hub .mini-glass-btn:hover, .console-hub .mini-glass-btn.accent { color: #ffbf63; }
+.gig-coach { padding: 0 6px; }
+#gigCoach { font-size: clamp(12px, 1vw, 16px); color: #e2d6c8; }
+.inline-steppers { height: clamp(38px, 5.1vh, 60px); grid-template-columns: repeat(3, 1fr) 8%; }
+.inline-steppers button { font: 600 clamp(14px, 1.3vw, 21px) var(--font-ui); }
+.inline-steppers button:nth-child(2) { border-inline: 1px solid #ddd1bb55; }
+#stepDiffBtn {
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  color: #ffcd7a;
+  background: linear-gradient(0deg, #ce6c142b, transparent);
+}
+#stepDiffBtn:not(:disabled) .st-val::after { content: ' ›'; }
+#stepDiffBtn.above-minimum { color: #9cf4d0; background: #19614c50; }
+#stepDiffMin {
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 650 clamp(10px, .94vw, 15px)/1.08 var(--display-font);
+  letter-spacing: .025em;
+}
+.inline-steppers .rig-expand { color: var(--highlight); font-size: 24px; line-height: 1; }
+.rig-expand[aria-expanded=true] { transform: rotate(90deg); }
+.rig-micro-bar { justify-content: space-between; flex-wrap: nowrap; }
+.micro-toggle { padding: 5px; }
+.micro-meta { margin-left: 0; }
+.hero-play-row { display: flex; align-items: stretch; gap: 1vw; height: clamp(54px, 8.3vh, 95px); }
+.hero-play-row .play-blade-cta {
+  height: 100%;
+  text-transform: uppercase;
+  font: italic 900 clamp(32px, 3.35vw, 56px)/1 var(--display-font);
+  letter-spacing: .035em;
+  filter: drop-shadow(0 3px 11px #ed730429);
+}
+.hero-play-row .play-tri { font-size: .57em; }
+#tourPlayBtn:has(.encore-label) {
+  font-size: clamp(22px, 2.45vw, 42px);
+  white-space: nowrap;
+  padding-inline: 12px;
+}
+.hero-play-row .play-blade-cta:enabled:hover { filter: brightness(1.12); }
+#tourPlayBtn:has(+ .hidden), .hero-play-row #livePlayBtn, .hero-play-row #libPlayBtn:has(+ .hidden) {
+  font-size: clamp(20px, 2.2vw, 36px);
+  letter-spacing: .025em;
+}
+.practice-blade-btn {
+  width: 32%;
+  color: var(--paper);
+  border-radius: 4px;
+  border: 1px solid #f6eadecb;
+  background: #100e0eba;
+  text-transform: uppercase;
+  font: 600 clamp(16px, 1.55vw, 26px) var(--display-font);
+  letter-spacing: .05em;
+}
+.practice-blade-btn:hover { color: var(--highlight); border-color: var(--highlight); }
+
+/* Selected songs share the Tour cover, without loading the rest of a library. */
+.library-source {
+  color: var(--paper);
+  max-width: 36%;
+  font: 500 clamp(13px, 1.2vw, 18px) var(--font-ui);
+  background: #171618;
+  border: none;
+  padding: 5px;
+}
+.lib-top-bar { gap: 4px; }
+.lib-top-bar .header-btn-group { gap: 0; }
+.song-search-input {
+  background: #07080a88;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #fff4;
+  color: var(--paper);
+  font-size: clamp(13px, 1.1vw, 17px);
+  padding: 7px 10px;
+}
+.song-search-input::placeholder { color: #c9c7c5; }
+.track-card, .source-card {
+  flex: 0 0 auto;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 2%;
+  padding: 0 4% 0 6%;
+  height: clamp(42px, 6.6vh, 78px);
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f7dbc73d;
+  text-align: left;
+  color: var(--paper);
+}
+.track-card:hover, .source-card:hover { background: #ffffff14; }
+.track-card.selected, .source-card.selected {
+  background: linear-gradient(95deg, #530813ba 1%, #861323dc 27%, #1d090b6b);
+  box-shadow: inset 4px 0 var(--highlight);
+  border-bottom-color: #e2915b9c;
+}
+.track-card.selected { height: clamp(52px, 8.5vh, 96px); }
+.track-card .album-cover { width: 42%; opacity: .56; }
+.track-number { width: 10%; color: #c6bbb5; font: 500 clamp(14px, 1.4vw, 22px) var(--font-ui); }
+.track-name, .source-name { display: block; font: 650 clamp(17px, 1.9vw, 30px)/1.1 var(--font-ui); }
+.track-card.selected .track-name { font-style: italic; color: #fff; }
+.track-sub, .track-dur { display: none; }
+.selected .track-sub, .selected .track-dur, .source-sub {
+  display: block;
+  color: #e8dad1;
+  font: 450 clamp(12px, 1.1vw, 18px)/1.15 var(--font-ui);
+}
+.track-stats {
+  font: 550 clamp(13px, 1.4vw, 22px)/1.25 var(--display-font);
+  text-align: right;
+  text-shadow: 0 1px 4px #000;
+}
+.source-card { height: clamp(40px, 25%, 6.6vh); }
+.source-card .source-name { font-size: clamp(16px, 1.4vw, 23px); }
+.source-card[data-source=system] .system-icon {
+  background: url('./assets/ui-metal-grain.png') center / 240px;
+  border: 1px solid #958879;
+  color: #ffc56d;
+}
+.source-card .playing-badge, .source-card .idle-badge {
+  font: 750 clamp(11px, .94vw, 14px)/1.2 var(--display-font);
+}
+.eq-bars { display: flex; align-items: end; gap: 2px; height: 12px; }
+.eq-bars i {
+  background: currentColor;
+  width: 2px;
+  height: 9px;
+  transform-origin: bottom;
+  animation: vu 520ms infinite ease-in-out alternate;
+}
+.reduced-motion .eq-bars i { animation: none; }
+.eq-bars i:nth-child(2) { height: 12px; animation-delay: -350ms; }
+.eq-bars i:nth-child(3) { height: 7px; animation-delay: -170ms; }
+.eq-bars i:last-child { height: 10px; animation-delay: -600ms; }
+@keyframes vu { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+
+.now-playing-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: linear-gradient(100deg, #15131766, #080709dd), url('./assets/ui-metal-grain.png') center / 400px;
+  border-block: 1px solid #a9987d94;
+  padding: 5px 12px 5px 6px;
+  text-shadow: 0 1px 3px #000;
+}
+.np-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 5.5vh, 60px);
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 12px #0008, 0 0 0 1px #baa6897d;
+  color: var(--highlight);
+  font-size: 22px;
+}
+#npCover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.np-meta { flex: 1; min-width: 0; }
+.np-label, .np-best { font: 750 clamp(12px, 1vw, 16px)/1.25 var(--display-font); letter-spacing: .06em; }
+.np-label { color: #9cf3be; }
+.np-song {
+  font: 680 clamp(16px, 1.4vw, 22px)/1.28 var(--font-ui);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np-best { white-space: pre; text-align: right; color: #ffcd7b; font-variant-numeric: tabular-nums; }
+.drawer-head { align-items: center; }
+.drawer-head .muted { font-size: clamp(13px, 1.15vw, 18px); color: #e3d7cc; }
+.automix-tip-bar { padding: 5px; }
+.am-select { min-width: 0; max-width: 100%; }
+#gearVenuesPane { padding-top: 3vh; font-size: clamp(14px, 1.25vw, 19px); color: #ddd4ce; }
+#equippedVenueName { margin-top: 2vh; color: var(--paper); }
+.error-banner { position: absolute; top: 1vh; left: 100%; width: min(420px, 40vw); margin: 3vh 0 0 4vw; z-index: 3; }
+.venue-photo-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1vw; }
+.venue-photo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border: 1px solid #fff5;
+  border-radius: 4px;
+  height: clamp(68px, 10vh, 118px);
+  min-width: 0;
+  background-size: cover;
+  background-position: center;
+  color: #f3ece1;
+  text-shadow: 0 1px 3px #000;
+}
+.vp-top { display: flex; justify-content: space-between; color: #fff3de; font-size: clamp(11px, 1vw, 14px); }
+.vp-name { font: 650 clamp(13px, 1.35vw, 23px)/1.3 var(--display-font); }
+.venue-photo-card.selected {
+  border-color: #ffbd64;
+  box-shadow: inset 0 -4px #ff991f, 0 0 14px #ff831461;
+  color: #fff;
+}
+.venue-photo-card.locked { filter: saturate(.45); }
+.venue-photo-card:hover { border-color: #ffbd64; filter: brightness(1.16); }
+.console-footer-hints { padding-top: 6px; color: #dfd6cd; }
+@media (max-height: 760px), (max-width: 1120px) {
+  .console-hub { --gap: 7px; gap: 14px; }
+  .hero-gig-pill { height: 32px; }
+  .hero-gig-pills { min-height: 0; }
+  .lib-top-bar .header-btn-group .mini-glass-btn { font-size: 11.5px; }
+  .drawer-head .muted { font-size: 12px; }
+  .hero-play-row { height: 52px; }
+  .micro-meta { font-size: 10.5px; letter-spacing: 0; }
+  .console-footer-hints { gap: 10px; }
+  .song-plate { height: 122px; }
+  .hero-gig-title { font-size: min(4.9vw, 49px); }
+  .hero-gig-title.long-title { font-size: 27px; }
+  #heroGigVenueName { font-size: 19px; }
+  .vp-name { font-size: clamp(12px, 1.35vw, 16px); }
+}
+
+/* House and imported songs share one keyboard-accessible setlist. */
+.local-tools {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex: none;
+}
+.local-tools .song-search-input { min-width: 0; flex: 1; }
+.local-tools button {
+  border: 1px solid #d4c0aa42;
+  color: var(--paper);
+  background: linear-gradient(#312f30b3, #101013cc);
+  padding: .32em .54em;
+  white-space: nowrap;
+  font: 550 clamp(12px, 1vw, 17px)/1.25 var(--font-ui);
+}
+.local-tools button:disabled { opacity: .45; }
+.local-tools button:enabled:hover, .local-tools button[aria-pressed=true] {
+  border-color: #edaa58;
+  color: #ffcb7a;
+  background: #552917ab;
+}
+.local-tools :focus-visible, #trackList button:focus-visible { outline: 2px solid #ffe7a5; outline-offset: -2px; }
+.local-order button { flex: 1; }
+#localFavoritesOnly { flex: 1.6; }
+#trackList .favorite .track-number { color: #ffc74e; }
+#trackList .track-card { height: clamp(35px, 5.7vh, 72px); }
+#trackList .track-card.selected { height: clamp(50px, 7.9vh, 92px); }
+#trackList .track-sub { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+#audioDrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #1b1009a6, #050509ed);
+  backdrop-filter: blur(4px);
+  color: #fff0d8;
+  text-align: center;
+  font-size: clamp(16px, 1.5vw, 30px);
+}
+#audioDrop::before {
+  content: "";
+  position: absolute;
+  inset: 3vh;
+  border: 2px dashed #ffb038ae;
+  border-radius: .6em;
+}
+#audioDrop > div {
+  padding: 2.5em 4em;
+  border-image: url('./assets/ui-forged-panel.png') 76 fill / 2em;
+  filter: drop-shadow(0 12px 24px #000);
+}
+#audioDrop span { color: #ffb02d; text-transform: uppercase; font-weight: 700; letter-spacing: .17em; }
+#audioDrop strong { display: block; margin: .24em 0; font: italic 800 3.5em/1.1 var(--display-font); text-transform: uppercase; }
+#audioDrop p { margin: 0; }
+
+/* Venue selection and personal scores stay available above the six shops. */
+.vault-heading, #bandEditor { display: flex; align-items: center; gap: .75vw; }
+.vault-heading h2 { margin-right: auto; }
+.vault-heading button, #stageControls button {
+  font: 700 clamp(13px, 1.15vw, 20px)/1.15 var(--display-font);
+  background: #131419bf;
+  color: #f1e9df;
+  border: 1px solid #c6b59a66;
+  padding: .4em .64em;
+  border-radius: 3px;
+}
+.vault-heading button:is(:hover, .active), #stageControls button:is(:hover, .active) {
+  color: #ffdb9c;
+  border-color: #ffa53c;
+  background: linear-gradient(#652c14ad, #301a14);
+}
+#gearTabPanel { gap: clamp(5px, 1vh, 12px); }
+#gearTabPanel .gear-subtab {
+  font-size: clamp(11px, 1.04vw, 19px);
+  letter-spacing: -.01em;
+  padding: .68em .05em;
+}
+#stageControls { display: grid; grid-template-columns: 1.4fr 1fr 1.1fr; gap: .38vw; }
+#bandEditor { color: #edd2a4; font: 700 clamp(13px, 1.2vw, 20px) var(--display-font); }
+#bandEditor input { width: auto; flex: 1; font-size: clamp(13px, 1vw, 18px); }
+#gearItemsPane[data-kind="ticketFoil"] { grid-template-rows: repeat(4, minmax(58px, 1fr)); }
+#gearItemsPane:is([data-kind="emblem"], [data-kind="stageRig"], [data-kind="finaleKit"]) {
+  gap: .7vh;
+  grid-template-rows: repeat(5, minmax(48px, 1fr));
+}
+#gearItemsPane:is([data-kind="emblem"], [data-kind="stageRig"], [data-kind="finaleKit"]) .gear-card {
+  grid-template-columns: 17% 1fr auto;
+  min-height: 0;
+}
+#gearItemsPane canvas, .amp-swatch, .finale-swatch {
+  justify-self: center;
+  height: 87%;
+  max-width: 96%;
+  aspect-ratio: 1;
+  min-height: 0;
+  object-fit: contain;
+}
+.amp-swatch {
+  height: 79%;
+  aspect-ratio: .89;
+  background:
+    linear-gradient(#19181a 0 6%, var(--finish) 6% 15%, #171519 15% 22%, transparent 22%),
+    radial-gradient(circle, #66594a 0 9%, #231e20 13% 32%, #5f5751 36% 39%, #101013 42% 54%, transparent 57%) 0 100% / 50% 39%,
+    repeating-linear-gradient(70deg, #24232b 0 1px, #514b42 2px);
+  border: 2px solid var(--finish);
+  box-shadow: inset 0 0 0 2px #080809, 1px 2px 4px #000;
+  border-radius: 3px;
+}
+.finale-swatch {
+  background: radial-gradient(ellipse at 50% 90%, white 0, var(--finish) 12%, transparent 42%),
+    repeating-conic-gradient(from -23deg at 50% 90%, var(--finish) 0 3deg, transparent 4deg 10deg);
+  clip-path: polygon(2% 17%, 26% 27%, 47% 0, 71% 24%, 98% 10%, 55% 93%, 45% 93%);
+  filter: drop-shadow(0 0 6px var(--finish));
+}
+.foil-swatch { justify-self: center; width: 88%; transform: rotate(-7deg); box-shadow: 0 5px 10px #000b; }
+#vaultTicket {
+  pointer-events: none;
+  position: absolute;
+  left: 46%;
+  width: min(52vw, 108vh);
+  top: 46%;
+  transform: translateY(-50%);
+  margin: 0;
+  text-align: center;
+}
+#vaultTicket canvas { display: block; width: 100%; filter: drop-shadow(0 12px 30px #000); }
+#vaultTicket figcaption {
+  display: inline-block;
+  margin-top: 1.6vh;
+  padding: .42em 1em;
+  background: #0d0b10ed;
+  color: #ffe1ac;
+  font: 750 clamp(14px, 1.35vw, 24px) var(--display-font);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Highways and FX remain two categories, including collector seals and trim. */
+.gear-grid[data-category="fretboardSkin"] {
+  grid-template-rows: auto repeat(5, minmax(47px, 1fr));
+  gap: clamp(4px, .7vh, 9px);
+}
+.collector-seals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55vh .4vw;
+  align-items: center;
+}
+.collector-seals [role="status"] {
+  grid-column: span 2;
+  text-align: right;
+  color: #d4cabe;
+  font: 500 clamp(11px, .94vw, 16px)/1.1 var(--font-ui);
+}
+.collector-seals .gear-section-title, .gear-grid[data-category="flameTheme"] .gear-section-title {
+  font-size: clamp(12px, 1vw, 16px);
+  letter-spacing: .08em;
+}
+.seal-card {
+  display: flex;
+  gap: .45em;
+  align-items: center;
+  justify-content: center;
+  padding: .46em .1em;
+  background: linear-gradient(#242323, #0b0c0f);
+  color: #fff1db;
+  border: 1px solid #99847073;
+  border-radius: 4px;
+  text-align: left;
+  font: 750 clamp(12px, 1.04vw, 19px)/1.1 var(--display-font);
+}
+.seal-card small { display: block; margin-top: .18em; color: var(--seal); text-transform: uppercase; }
+.seal-card[aria-disabled="true"] { filter: saturate(.18); color: #cac5bf; }
+.seal-card[aria-pressed="true"] { border-color: var(--seal); background: #331613; }
+.seal-card:hover, .seal-card:focus-visible { outline: 1px solid var(--paper); }
+.gear-grid[data-category="flameTheme"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(40px, 1fr)) auto repeat(2, minmax(43px, 1fr));
+  gap: clamp(3px, .55vh, 8px);
+}
+.gear-grid[data-category="flameTheme"] > :not([data-hud-trim]) { grid-column: 1 / -1; }
+.gear-grid[data-category="flameTheme"] .gear-card { grid-template-columns: 15% 1fr auto; }
+.gear-grid[data-category="flameTheme"] .gear-card[data-hud-trim] {
+  grid-template-columns: 23% 1fr auto;
+  gap: .3vw;
+}
+.gear-card[data-hud-trim] .gear-name { font-size: clamp(13px, 1.17vw, 20px); }
+.gear-card[data-hud-trim] .gear-status { min-width: 3.8em; font-size: clamp(10px, .86vw, 15px); }
+.gear-grid .gear-section-title span {
+  float: right;
+  color: #d4cabe;
+  font-weight: 600;
+  letter-spacing: .03em;
+}

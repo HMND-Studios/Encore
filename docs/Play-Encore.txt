@@ -1,0 +1,17 @@
+ENCORE   /   MAC
+
+For Apple silicon Macs running macOS 15 or later.
+
+Drag Encore to Applications. Eject the disk image and open Encore from
+Applications. On first launch, choose World Tour and play Midnight Alley.
+
+The five house songs work offline. No account or recording permission is
+needed to play them. A, S and D are the first three frets on the keyboard.
+For a four-fret show with single notes, try Medium and Full Mix in Songs.
+
+After a show, open Concert ticket to share a score. A friend can paste
+the ticket text into Challenge. The music stays on your Mac.
+
+Live Mac Audio is optional. Selecting all Mac audio includes sounds from
+other apps. Choose a single source when possible and only use music you
+have permission to use.

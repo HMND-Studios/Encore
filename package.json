@@ -1,0 +1,17 @@
+{
+  "name": "encore-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/src/main.js --bundle --minify --format=esm --outfile=web/dist/app.js --sourcemap --target=safari17",
+    "test": "node --test web/tests/*.test.js",
+    "test:visual": "bash tools/visual-check/run.sh"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

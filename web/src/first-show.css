@@ -1,0 +1,135 @@
+.show-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(ellipse, #36150bd1, #070608fa 72%);
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  animation: curtain 1.55s ease forwards;
+}
+.show-curtain img {
+  width: min(50vw, 800px);
+  filter: drop-shadow(0 8px 22px #000d);
+  animation: crest 1.3s ease-out both;
+}
+@keyframes curtain { 0%, 65% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes crest {
+  0% { opacity: 0; transform: scale(.87) }
+  28% { opacity: 1; filter: drop-shadow(0 2px 30px #ff7f21aa) brightness(1.5) }
+  100% { transform: scale(1.03) }
+}
+
+#gigCoach {
+  font-family: var(--font-ui);
+  background: none;
+  border: none;
+  padding: 4px 0;
+}
+#gigCoach:enabled { font-size: clamp(14px, 1.15vw, 18px); color: #ffdc99; font-weight: 600; }
+#gigCoach:enabled:hover { color: white; }
+#soundcheck {
+  --paper: #fff3df;
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: none;
+  color: var(--paper);
+  background: linear-gradient(100deg, #080508e8, #0c080bc7 12%, transparent 42%),
+    linear-gradient(0deg, #070505a6, transparent 12%);
+}
+#soundcheck::backdrop { background: none; }
+.check-guide {
+  position: absolute;
+  top: 12vh;
+  left: 4.8vw;
+  width: 30vw;
+  text-shadow: 0 3px 10px #000;
+}
+.check-step {
+  display: flex;
+  align-items: baseline;
+  gap: 1.3em;
+  font: 700 clamp(15px, 1.4vw, 25px) var(--display-font);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: #ffc273;
+}
+.check-step span { font-size: .88em; color: var(--paper); letter-spacing: .07em; }
+#checkHeading {
+  margin: .13em 0;
+  font: italic 900 clamp(43px, 5.4vw, 90px)/1 var(--display-font);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  outline: none;
+  color: var(--paper);
+}
+#checkMessage { font: 550 clamp(16px, 1.5vw, 28px)/1.33 var(--font-ui); margin: 0; }
+#checkMeter {
+  visibility: hidden;
+  margin-top: 1.4em;
+  background: #302629;
+  width: 80%;
+}
+#soundcheck.holding #checkMeter { visibility: visible; }
+#checkMeter i { display: block; height: 5px; transform-origin: left; background: #ffb63e; }
+.check-actions { position: absolute; top: 4vh; right: 3vw; display: flex; gap: 1em; }
+.check-actions button {
+  background: #100c0de6;
+  color: var(--paper);
+  border: 1px solid #ffdbab87;
+  border-radius: 3px;
+  padding: .6em 1em;
+  font: 600 clamp(14px, 1.1vw, 19px) var(--font-ui);
+  cursor: pointer;
+}
+.check-actions button:is(:focus-visible,:hover) { border-color: #ffae40; color: #ffbd69; }
+#checkKeys kbd {
+  position: absolute;
+  bottom: 1.9vh;
+  translate: -50%;
+  padding: .11em .7em;
+  color: var(--paper);
+  border: 2px solid var(--fret);
+  font: 700 clamp(17px, 1.6vw, 28px)/1.28 var(--display-font);
+  text-align: center;
+  border-radius: 6px;
+  background: #100d0d;
+  max-width: 9vw;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#checkKeys kbd.target { background: var(--fret); color: #0a0506; box-shadow: 0 0 16px var(--fret); }
+#checkKeys kbd:nth-child(2).target { color: white; background: #ab1021; }
+
+#resultsOverlay.show-finish:not(.hidden) { animation: results-in .78s ease-out; }
+@keyframes results-in { 0%,60% { opacity: 0 } 100% { opacity: 1 } }
+body:not(.reduced-motion) #stageViewport:has(~ #menuMount #resultsOverlay.show-finish:not(.hidden)) {
+  transition: filter .28s ease-out .45s;
+}
+.reduced-motion #resultsOverlay.show-finish { animation: none; }
+.hud-banner.kind-coach {
+  font: 650 clamp(16px,1.5vw,24px) var(--font-ui);
+  letter-spacing: 0;
+  color: #fff2db;
+  background: #110c0de6;
+  padding: .55em .92em;
+  border-bottom: 2px solid var(--amber);
+  white-space: nowrap;
+}
+.count-in:not(:empty) {
+  top: 17%;
+  background: transparent;
+  font: italic 900 clamp(38px, 4vw, 68px) var(--display-font);
+}
+@media (prefers-reduced-motion: reduce) {
+  #resultsOverlay.show-finish:not(.hidden), .show-curtain, .show-curtain img { animation: none; }
+  .show-curtain { display: none; }
+}

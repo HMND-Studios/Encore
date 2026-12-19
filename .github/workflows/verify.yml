@@ -1,0 +1,30 @@
+name: Verify Encore
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: swift test --package-path native -c release
+      - run: ./build.sh
+        env:
+          ENCORE_SIGN_ID: '-'
+      - name: Test the private Mac disk image without credentials
+        if: runner.arch == 'ARM64'
+        run: ./release.sh --check
