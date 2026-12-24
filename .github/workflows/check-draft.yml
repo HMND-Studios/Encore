@@ -1,0 +1,38 @@
+name: Check signed installer on clean macOS
+on:
+  push:
+    branches: [chore/hmn-362-mac-installer]
+permissions:
+  contents: write # Draft releases require push access
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - name: Download the draft assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v2.1.0 --repo HMND-Studios/Encore --pattern 'Encore-2.1.0-4-arm64.dmg*'
+      - name: Verify checksum, staple, Gatekeeper and installed copy
+        run: |
+          echo '9f63d736d436933d77736a7d0630cf98e7fa8c24cb403d94b33726f693516e91  Encore-2.1.0-4-arm64.dmg' | shasum -a 256 -c -
+          set -euo pipefail
+          image=Encore-2.1.0-4-arm64.dmg
+          shasum -a 256 -c "$image.sha256"
+          xcrun stapler validate "$image"
+          codesign --verify --strict "$image"
+          spctl -a -t open --context context:primary-signature -vv "$image"
+          hdiutil verify -quiet "$image"
+          mkdir -p volume Applications
+          hdiutil attach -quiet -readonly -nobrowse -noautoopen -mountpoint "$PWD/volume" "$image"
+          trap 'hdiutil detach -quiet "$PWD/volume"' EXIT
+          test "$(readlink volume/Applications)" = /Applications
+          test -s "volume/Start Here.txt"
+          ditto volume/Encore.app Applications/Encore.app
+          app=Applications/Encore.app
+          codesign --verify --strict --deep -R '=anchor apple generic and certificate leaf[subject.OU] = "UF94N945G8" and identifier "com.hmndstudios.encore"' "$app"
+          spctl -a -t execute -vv "$app"
+          lipo "$app/Contents/MacOS/Encore" -verify_arch arm64
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = 2.1.0
+          test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = 4
+          for file in LICENSE ASSETS.md Three-LICENSE.txt web/app.js; do test -s "$app/Contents/Resources/$file"; done
