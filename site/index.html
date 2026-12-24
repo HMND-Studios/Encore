@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Encore — A free rhythm game for Mac</title>
+    <meta
+      name="description"
+      content="Play guitar, bass or drums on your Mac. Take five songs on tour, import local tracks or play along with live audio. Free and open source."
+    />
+    <meta name="theme-color" content="#100e0d" />
+    <meta property="og:title" content="Encore — A free rhythm game for Mac" />
+    <meta
+      property="og:image"
+      content="https://hmnd-studios.github.io/Encore/guitar.webp"
+    />
+    <link rel="icon" href="bolt.svg" />
+    <link
+      rel="preload"
+      href="anton.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="gallery.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Main">
+        <strong
+          ><img src="bolt.svg" width="25" height="32" alt="" />ENCORE</strong
+        >
+        <a
+          href="https://github.com/HMND-Studios/Encore/blob/main/docs/playing.md"
+          >Playing guide</a
+        >
+        <a href="https://github.com/HMND-Studios/Encore">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <img class="poster" src="guitar.webp" alt="" fetchpriority="high" />
+        <h1 id="title">ENCORE</h1>
+        <p>
+          A free rhythm game for Mac. Play the House set, import a track, or
+          play along with live audio.
+        </p>
+        <a
+          class="download"
+          href="https://github.com/HMND-Studios/Encore/releases/download/v2.1.0/Encore-2.1.0-4-arm64.dmg"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M17.05 12.54c-.03-3.04 2.48-4.52 2.6-4.59a5.6 5.6 0 0 0-4.4-2.38c-1.85-.19-3.65 1.11-4.59 1.11-.96 0-2.42-1.09-3.99-1.05a5.86 5.86 0 0 0-4.94 3.01c-2.14 3.7-.55 9.15 1.5 12.14 1.03 1.46 2.22 3.1 3.79 3.04 1.53-.06 2.1-.98 3.95-.98 1.83 0 2.37.98 3.97.94 1.64-.02 2.68-1.47 3.66-2.95a12 12 0 0 0 1.67-3.42 5.28 5.28 0 0 1-3.22-4.87ZM14.04 3.61A5.34 5.34 0 0 0 15.27 0a5.45 5.45 0 0 0-3.54 1.72 5.07 5.07 0 0 0-1.27 3.5 4.53 4.53 0 0 0 3.58-1.61Z"
+            />
+          </svg>
+          Download for Mac
+        </a>
+        <small
+          >Apple silicon · macOS 15 or later ·
+          <a href="https://github.com/HMND-Studios/Encore/releases/tag/v2.1.0"
+            >v2.1.0</a
+          ></small
+        >
+      </section>
+      <section
+        class="gallery"
+        aria-label="Gameplay screenshots"
+        aria-roledescription="carousel"
+      >
+        <div class="bar">
+          <h2>On stage</h2>
+          <button aria-label="Previous screenshot" data-step="-1">←</button>
+          <button aria-label="Next screenshot" data-step="1">→</button>
+        </div>
+        <div class="rail">
+          <button
+            class="side"
+            data-step="-1"
+            aria-label="Show previous screenshot"
+          >
+            <img src="theater.webp" alt="" />
+          </button>
+          <figure aria-live="polite" aria-atomic="true">
+            <img
+              src="stage.webp"
+              alt="Colored notes approaching the fret buttons on a concert stage"
+              width="1440"
+              height="900"
+            />
+            <figcaption>Play the Stadium</figcaption>
+          </figure>
+          <button class="side" data-step="1" aria-label="Show next screenshot">
+            <img src="gear.webp" alt="" />
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>
+        <a href="https://github.com/HMND-Studios">HMND Studios</a>
+        <a href="https://github.com/HMND-Studios/Encore/blob/main/ASSETS.md"
+          >Asset credits</a
+        >
+        <a href="https://github.com/HMND-Studios/Encore/blob/main/LICENSE"
+          >MIT License</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>
