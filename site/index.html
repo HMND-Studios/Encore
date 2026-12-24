@@ -24,6 +24,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script src="gallery.js" defer></script>
+    <script src="demo.js" defer></script>
   </head>
   <body>
     <header>
@@ -46,17 +47,33 @@
           A free rhythm game for Mac. Play the House set, import a track, or
           play along with live audio.
         </p>
-        <a
-          class="download"
-          href="https://github.com/HMND-Studios/Encore/releases/download/v2.1.0/Encore-2.1.0-4-arm64.dmg"
-        >
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M17.05 12.54c-.03-3.04 2.48-4.52 2.6-4.59a5.6 5.6 0 0 0-4.4-2.38c-1.85-.19-3.65 1.11-4.59 1.11-.96 0-2.42-1.09-3.99-1.05a5.86 5.86 0 0 0-4.94 3.01c-2.14 3.7-.55 9.15 1.5 12.14 1.03 1.46 2.22 3.1 3.79 3.04 1.53-.06 2.1-.98 3.95-.98 1.83 0 2.37.98 3.97.94 1.64-.02 2.68-1.47 3.66-2.95a12 12 0 0 0 1.67-3.42 5.28 5.28 0 0 1-3.22-4.87ZM14.04 3.61A5.34 5.34 0 0 0 15.27 0a5.45 5.45 0 0 0-3.54 1.72 5.07 5.07 0 0 0-1.27 3.5 4.53 4.53 0 0 0 3.58-1.61Z"
-            />
-          </svg>
-          Download for Mac
-        </a>
+        <div class="actions">
+          <a
+            class="download"
+            href="https://github.com/HMND-Studios/Encore/releases/download/v2.1.0/Encore-2.1.0-4-arm64.dmg"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M17.05 12.54c-.03-3.04 2.48-4.52 2.6-4.59a5.6 5.6 0 0 0-4.4-2.38c-1.85-.19-3.65 1.11-4.59 1.11-.96 0-2.42-1.09-3.99-1.05a5.86 5.86 0 0 0-4.94 3.01c-2.14 3.7-.55 9.15 1.5 12.14 1.03 1.46 2.22 3.1 3.79 3.04 1.53-.06 2.1-.98 3.95-.98 1.83 0 2.37.98 3.97.94 1.64-.02 2.68-1.47 3.66-2.95a12 12 0 0 0 1.67-3.42 5.28 5.28 0 0 1-3.22-4.87ZM14.04 3.61A5.34 5.34 0 0 0 15.27 0a5.45 5.45 0 0 0-3.54 1.72 5.07 5.07 0 0 0-1.27 3.5 4.53 4.53 0 0 0 3.58-1.61Z"
+              />
+            </svg>
+            Download for Mac
+          </a>
+          <a class="watch" href="demo-wide.mp4" aria-haspopup="dialog">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle
+                cx="16"
+                cy="16"
+                r="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path d="M13 9.5 23 16 13 22.5Z" fill="currentColor" />
+            </svg>
+            Watch demo
+          </a>
+        </div>
         <small
           >Apple silicon · macOS 15 or later ·
           <a href="https://github.com/HMND-Studios/Encore/releases/tag/v2.1.0"
@@ -108,5 +125,17 @@
         >
       </div>
     </footer>
+    <dialog id="demo" aria-label="Encore gameplay demo">
+      <div class="demo-bar">
+        <span>Overdrive Apex · Auto-play</span>
+        <button type="button" aria-label="Close demo" autofocus>×</button>
+      </div>
+      <video
+        controls
+        playsinline
+        preload="none"
+        aria-label="27 seconds of Encore gameplay across five venues, with music only"
+      ></video>
+    </dialog>
   </body>
 </html>
