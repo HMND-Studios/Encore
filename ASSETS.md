@@ -44,3 +44,10 @@ rights holders. Use only content you have permission to use.
 The Mac app bundles Three.js under MIT. Its upstream notice is copied from
 node_modules/three/LICENSE into Contents/Resources/Three-LICENSE.txt.
 The app also carries LICENSE and this file in Contents/Resources.
+
+## Landing page
+
+The concert poster in `site/guitar.webp` was generated with OpenAI.
+The gameplay screenshots show Encore's House content. The artwork terms
+and branding exclusions above apply to these images. Anton is distributed
+under the SIL Open Font License 1.1 in `site/anton-LICENSE.txt`.
