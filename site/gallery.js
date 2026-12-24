@@ -45,7 +45,7 @@ gallery.addEventListener("touchend", (event) => {
   if (!start) return;
   const end = event.changedTouches[0];
   const distance = end.clientX - start.clientX;
-  if (Math.abs(distance) > Math.max(44, Math.abs(end.clientY)))
+  if (Math.abs(distance) > Math.max(44, Math.abs(end.clientY - start.clientY)))
     show(distance < 0 ? 1 : -1);
   start = null;
 });
