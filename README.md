@@ -4,14 +4,16 @@ Play guitar, bass or drums in a 3D rhythm game. Take five House songs from
 the Garage to the Stadium, practice a tricky section of a local track or play
 along with audio from a Mac app.
 
-**Apple silicon · macOS 15 or later · Keyboard or controller**
+**[Download Encore 2.1.0 for Mac](https://github.com/HMND-Studios/Encore/releases/download/v2.1.0/Encore-2.1.0-4-arm64.dmg)** · [Release notes and checksum](https://github.com/HMND-Studios/Encore/releases/tag/v2.1.0)
+
+Apple silicon · macOS 15 or later · Keyboard or controller
 
 [Playing guide](docs/playing.md) · [Build from source](#build-from-source) · [Contribute](CONTRIBUTING.md)
 
 ## Install and play
 
-The first public installer is in preparation. If you already have an official
-Encore disk image, you don't need Xcode, Node.js or a developer account.
+HMND Studios distributes a Developer ID–signed app notarized by Apple. You don't need
+Xcode, Node.js or a developer account to play.
 
 1. Open the DMG, drag Encore into **Applications** and eject the disk image.
 2. Open **Encore** from Applications. Choose **World Tour → Midnight Alley**.
